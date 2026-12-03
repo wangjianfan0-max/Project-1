@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오늘의 할 일 · 今日待办</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+    <header class="app__header">
+      <div>
+        <h1>오늘의 할 일</h1>
+        <p class="app__title-cn">今日待办清单</p>
+      </div>
+    </header>
+
+    <section class="input-area">
+      <label for="taskInput">할 일을 입력하세요 <em>请输入待办事项</em></label>
+      <input id="taskInput" type="text" maxlength="60"
+             placeholder="예) 한국어 단어 30개 외우기 / 例）背 30 个韩语单词" />
+      <button id="addBtn" type="button">추가 <em>添加</em></button>
+    </section>
+
+    <ul class="task-list" id="taskList"></ul>
+    <p class="empty" id="emptyState">
+      할 일이 없습니다. 첫 번째 할 일을 추가해 보세요.
+      <span>没有待办事项，添加第一条吧。</span>
+    </p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+/* ============================================================
+   오늘의 할 일 · 今日待办  —  스타일 / 样式
+   ============================================================ */
+
+:root {
+  --bg: #eef2f9;
+  --card: #ffffff;
+  --ink: #1b2436;
+  --ink-soft: #5a6780;
+  --line: #dfe6f2;
+  --brand: #3f6ef2;
+  --ok: #17b26a;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(27, 36, 54, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(1200px 600px at 50% -10%, #dfe9ff 0%, var(--bg) 55%);
+  color: var(--ink);
+  font-family: "Malgun Gothic", "Microsoft YaHei", system-ui, sans-serif;
+  padding: 28px 16px 60px;
+}
+
+.app {
+  width: min(680px, 100%);
+  margin: 0 auto;
+}
+
+/* ---------- 헤더 / 头部 ---------- */
+.app__header {
+  margin-bottom: 20px;
+}
+
+.app__header h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+
+.app__title-cn {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* ---------- 입력 / 输入 ---------- */
+.input-area {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input-area label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.input-area label em {
+  font-style: normal;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+#taskInput {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 11px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fbfcff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#taskInput:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px rgba(63, 110, 242, 0.14);
+}
+
+#taskInput.is-error {
+  border-color: #f04438;
+  box-shadow: 0 0 0 4px rgba(240, 68, 56, 0.12);
+}
+
+#addBtn {
+  align-self: flex-end;
+  border: none;
+  border-radius: 11px;
+  padding: 11px 22px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  color: #fff;
+  background: var(--brand);
+  box-shadow: 0 6px 16px rgba(63, 110, 242, 0.3);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+#addBtn:hover { background: #3159d8; }
+#addBtn:active { transform: translateY(1px); }
+
+#addBtn em {
+  font-style: normal;
+  font-weight: 500;
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+/* ---------- 목록 / 列表 ---------- */
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  background: var(--card);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 4px 14px rgba(27, 36, 54, 0.06);
+  border-left: 4px solid var(--brand);
+  animation: slideIn 0.22s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.task__check {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 2px solid var(--line);
+  background: #fff;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  transition: all 0.15s ease;
+}
+
+.task__check:hover { border-color: var(--brand); }
+
+.task__check::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 11px;
+  border: solid #fff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.15s ease;
+}
+
+.task.is-done .task__check {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+
+.task.is-done .task__check::after { transform: rotate(45deg) scale(1); }
+
+.task__text {
+  font-size: 15px;
+  word-break: break-word;
+}
+
+.task.is-done .task__text {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+
+.task__del {
+  border: none;
+  background: transparent;
+  color: #b4bfd2;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+.task__del:hover { color: #f04438; background: #fff1f0; }
+
+/* ---------- 빈 상태 / 空状态 ---------- */
+.empty {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 14px;
+  padding: 34px 0;
+}
+
+.empty span {
+  display: block;
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+/* ---------- 토스트 / 提示条 ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 20px);
+  background: #1b2436;
+  color: #fff;
+  padding: 11px 18px;
+  border-radius: 11px;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+  max-width: 90vw;
+  text-align: center;
+}
+
+.toast.is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.toast--error { background: #f04438; }
+
+/* ---------- 반응형 / 响应式 ---------- */
+@media (max-width: 560px) {
+  .app__header h1 { font-size: 24px; }
+  #addBtn { width: 100%; align-self: stretch; }
+}
